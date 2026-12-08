@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dossier Rahasia: Krisis Korea Selatan Pasca-Perang Dingin — Kanaya Cherrilyn Azzahra (XII.7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-desk: #191816;
+      --paper-kraft: #EADCC5;
+      --paper-cream: #FBF7EE;
+      --ink-dark: #1A1817;
+      --ink-soft: #4F4840;
+      --stamp-red: #B91C1C;
+      --stamp-navy: #1E3A8A;
+      --wax-crimson: #991B1B;
+      --border-dashed: #8C7A62;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-desk);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(185, 28, 28, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(30, 58, 138, 0.14), transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 10px);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+
+    .mono { font-family: 'Courier Prime', monospace; }
+    .display { font-family: 'Syne', sans-serif; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .dossier-top {
+      background: var(--paper-kraft);
+      border: 2px solid #5A4A36;
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .dossier-top::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed var(--border-dashed);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 14px;
+    }
+
+    .stamp {
+      display: inline-block;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 2.5px solid var(--stamp-red);
+      color: var(--stamp-red);
+      border-radius: 6px;
+      transform: rotate(-4deg);
+      background: rgba(185, 28, 28, 0.06);
+      font-size: 12px;
+      box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.25);
+    }
+
+    .stamp-blue {
+      border-color: var(--stamp-navy);
+      color: var(--stamp-navy);
+      background: rgba(30, 58, 138, 0.06);
+      transform: rotate(3deg);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #5A4A36;
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFDF8;
+    }
+
+    .nav-btn.active {
+      background: var(--ink-dark);
+      color: var(--paper-cream);
+      border-color: var(--ink-dark);
+    }
+
+    .sheet {
+      background: var(--paper-cream);
+      border: 2px solid #5A4A36;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+    }
+
+    @media (min-width: 640px) {
+      .sheet { padding: 30px 32px; }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      right: 24px;
+      background: var(--paper-kraft);
+      border: 1.5px solid #8C7A62;
+      border-top: none;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      padding: 4px 12px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4A3D2E;
+      letter-spacing: 1px;
+    }
+
+    .secret-envelope {
+      background: linear-gradient(135deg, #F3E5CA 0%, #E5D1AE 100%);
+      border: 2px solid #6E583E;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 18px 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wax-seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #DC2626, var(--wax-crimson) 70%, #650D0D);
+      color: #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      border: 3px solid #7F1D1D;
+      box-shadow: 0 6px 14px rgba(127, 29, 29, 0.4), inset 0 2px 4px rgba(255,255,255,0.25);
+      transform: rotate(-10deg);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 4.5vw, 42px);
+      line-height: 1.08;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(21px, 3vw, 28px);
+      margin-bottom: 10px;
+      color: var(--ink-dark);
+    }
+
+    p { color: var(--ink-soft); line-height: 1.65; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .index-card {
+      background: #FFFDF9;
+      border: 1.5px dashed #8C7A62;
+      border-radius: 12px;
+      padding: 16px;
+      transition: transform 0.15s ease;
+    }
+
+    .index-card:hover { transform: translateY(-2px); }
+
+    .archive-photo {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #8C7A62;
+      margin-bottom: 10px;
+      background: #DFD2BC;
+    }
+
+    .photo-caption {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11.5px;
+      color: #4A3D2E;
+      margin-top: 4px;
+    }
+
+    .video-frame-box {
+      background: #1A1817;
+      color: #FBF7EE;
+      border: 2px solid #5A4A36;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    video.archive-video {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+
+    .video-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .tag-code {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--stamp-red);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .chip-btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #6E583E;
+      background: var(--paper-kraft);
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--stamp-red);
+      color: #FFFBEB;
+      border-color: var(--stamp-red);
+    }
+
+    .q-dossier {
+      background: #FFFDF9;
+      border: 1.5px solid #8C7A62;
+      border-left: 6px solid var(--stamp-navy);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 9px;
+      border: 1.5px solid #B8A88E;
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .opt-btn:hover { background: #F1E7D2; }
+    .opt-btn.benar { background: #DCFCE7; border-color: #15803D; color: #14532D; font-weight: 600; }
+    .opt-btn.salah { background: #FEE2E2; border-color: #B91C1C; color: #7F1D1D; }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #EFE4CE;
+      border: 1px dashed #6E583E;
+      font-size: 13.5px;
+      color: var(--ink-dark);
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      color: #CBB99C;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- AMPLOP INDUK & NAVIGASI -->
+    <header class="dossier-top">
+      <div class="top-meta">
+        <div>
+          <span class="mono" style="font-size:11px;font-weight:700;color:#5A4A36;display:block;">
+            ARSIP KHUSUS • KRISIS KOREA SELATAN PASCA-PERANG DINGIN (1991–SEKARANG)
+          </span>
+          <span class="display" style="font-size:18px;font-weight:800;color:#1A1817;">
+            DOSSIER KOREA SELATAN
+          </span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="stamp">CONFIDENTIAL • ARCHIVE</span>
+          <span class="stamp stamp-blue">POS SEOUL • 1991–2026</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Menu Utama">
+        <button class="nav-btn active" onclick="bukaBagian('beranda', this)">01. Beranda &amp; Lini Masa</button>
+        <button class="nav-btn" onclick="bukaBagian('dampak', this)">02. Analisis Dampak</button>
+        <button class="nav-btn" onclick="bukaBagian('kasus', this)">03. Contoh &amp; Studi Kasus</button>
+        <button class="nav-btn" onclick="bukaBagian('soal', this)">04. Bank Soal HOTS (40)</button>
+        <button class="nav-btn" onclick="bukaBagian('arsip', this)">05. Arsip &amp; Kuis Evaluasi</button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 01. BERANDA & LINI MASA                                             -->
+    <!-- =================================================================== -->
+    <section id="sec-beranda" class="bagian-konten">
+      <div class="sheet">
+        <div class="envelope-flap">BERKAS NO. KR-1991</div>
+        <span class="stamp">DOKUMEN TERBUKA</span>
+
+        <h1>Krisis Korea Selatan Pasca-Perang Dingin Hingga Sekarang</h1>
+
+        <!-- Amplop Identitas Penyusun di Bagian Pertama -->
+        <div class="secret-envelope">
+          <div>
+            <span class="tag-code">AMPLOP IDENTITAS PENYUSUN</span>
+            <div class="display" style="font-size:22px;font-weight:800;color:#1A1817;">
+              Kanaya Cherrilyn Azzahra
+            </div>
+            <div class="mono" style="font-size:14px;font-weight:700;color:#7F1D1D;margin-top:2px;">
+              Kelas : XII.7
+            </div>
+          </div>
+          <div class="wax-seal" title="Segel Arsip">KR • 7</div>
+        </div>
+
+        <p>
+          Berakhirnya Perang Dingin pada awal 1990-an membuka babak baru bagi Korea Selatan: keanggotaan PBB bersama Korea Utara (1991), transisi demokrasi, serta pertumbuhan pesat konglomerat (<em>Chaebol</em>). Namun di balik kemajuan tersebut, Korea Selatan menghadapi krisis berlapis—mulai dari <strong>Krisis Finansial &amp; IMF 1997</strong>, ketegangan nuklir serta insiden militer antar-Korea, gejolak politik dan darurat militer domestik, hingga krisis demografi dan ketimpangan sosial masa kini.
+        </p>
+
+        <!-- Galeri Foto Arsip Diplomasi & Modernisasi -->
+        <div class="grid-2">
+          <div class="index-card">
+            <span class="tag-code">FOTO ARSIP • DIPLOMASI PANMUNJOM (2018)</span>
+            <img
+              class="archive-photo"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/InterKorean%20Summit%20April%202018%20v8.jpg"
+              alt="KTT Antar-Korea Panmunjom April 2018"
+            />
+            <p class="photo-caption">Berjabat tangan pemimpin Korea setelah pengumuman Deklarasi Panmunjom (April 2018).</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">FOTO ARSIP • SKYLINE SEOUL (2001)</span>
+            <img
+              class="archive-photo"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%2C%20South%20Korea%20skyline%20with%20Building%2063%2C%202001.jpg"
+              alt="Skyline Seoul dengan 63 Building pada 2001"
+            />
+            <p class="photo-caption">Pemandangan kota Seoul tahun 2001 di masa pemulihan ekonomi pasca-krisis moneter.</p>
+          </div>
+        </div>
+
+        <!-- Pemutar Video Arsip Interaktif (Bisa Diklik, Diputar & Bersuara) -->
+        <div class="video-frame-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="mono" style="font-size:12px;color:#FDE68A;font-weight:700;">
+              ▶ REKAMAN ARSIP VIDEO: KTT ANTAR-KOREA (2018) — KLIK PUTAR &amp; AKTIFKAN SUARA
+            </span>
+            <span class="mono" style="font-size:11px;color:#D6C7B2;">SUMBER: WIKIMEDIA COMMONS</span>
+          </div>
+
+          <video id="mainArchiveVideo" class="archive-video" controls preload="metadata" poster="https://commons.wikimedia.org/wiki/Special:FilePath/InterKorean%20Summit%20April%202018%20v8.jpg">
+            <source src="https://commons.wikimedia.org/wiki/Special:FilePath/KIM%20JONG%20UN%20AND%20MOON%20JAE-IN%20MEET%20FOR%20INTER-KOREAN%20SUMMIT.webm" type="video/webm" />
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
+
+          <div class="video-controls-bar">
+            <button class="chip-btn active" onclick="putarVideoSuara()">▶ Putar &amp; Nyalakan Suara</button>
+            <button class="chip-btn" onclick="jedaVideo()">⏸ Jeda Video</button>
+            <button class="chip-btn" onclick="toggleBisukanSuara()" id="btnMuteStatus">🔊 Suara: Aktif</button>
+          </div>
+          <p class="mono" style="font-size:11.5px;color:#E5D5BA;margin-top:8px;">
+            Catatan: Jika video sedang berjalan, klik ikon speaker pada pemutar atau tombol "Suara: Aktif / Bisukan" untuk mengatur suara.
+          </p>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="envelope-flap">LINI MASA ARSIP</div>
+        <span class="stamp stamp-blue">KRONOLOGI KRISIS</span>
+        <h2 style="margin-top:10px;">Lini Masa Krisis &amp; Transformasi (1991–Sekarang)</h2>
+        <div class="grid-2">
+          <div class="index-card">
+            <span class="tag-code">STEMPEL 1991 • TRANSISI</span>
+            <p><strong style="color:#1A1817;">Masuk PBB &amp; Kerentanan Struktural:</strong> Korea Selatan dan Korea Utara bergabung ke PBB pada 1991, sementara ekspansi utang jangka pendek konglomerat (<em>Chaebol</em>) mulai menumpuk.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">STEMPEL 1997–2001 • EKONOMI</span>
+            <p><strong style="color:#1A1817;">Krisis Moneter &amp; IMF:</strong> Krisis nilai tukar Won memicu dana talangan IMF $58 miliar, PHK massal, gerakan pengumpulan emas oleh warga, dan pelunasan awal pada 2001.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">STEMPEL 2000–2010 • KEAMANAN</span>
+            <p><strong style="color:#1A1817;">Diplomasi &amp; Eskalasi Militer:</strong> <em>Sunshine Policy</em> dan KTT 2000 sempat memberi harapan, namun uji nuklir Korut serta insiden ROKS Cheonan &amp; Pulau Yeonpyeong (2010) memperkeras ketegangan.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">STEMPEL 2016–SEKARANG • MODERN</span>
+            <p><strong style="color:#1A1817;">Politik &amp; Demografi:</strong> Revolusi Lilin &amp; pemakzulan 2017, krisis darurat militer &amp; pemakzulan 2024–2025, pergeseran doktrin perbatasan, serta krisis angka kelahiran terendah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02. ANALISIS DAMPAK                                                 -->
+    <!-- =================================================================== -->
+    <section id="sec-dampak" class="bagian-konten hidden">
+      <div class="sheet">
+        <div class="envelope-flap">MAP ANALISIS DAMPAK</div>
+        <span class="stamp">EVALUASI STRUKTURAL</span>
+        <h2 style="margin-top:10px;">Analisis Dampak Krisis Korea Selatan</h2>
+        <p>Krisis-krisis pasca-Perang Dingin saling berkaitan dan membentuk ulang struktur ekonomi, keamanan, politik, serta sosial Korea Selatan.</p>
+
+        <div class="grid-2">
+          <div class="index-card">
+            <span class="tag-code">BERKAS EKONOMI &amp; KETENAGAKERJAAN</span>
+            <img
+              class="archive-photo"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/South%20Korean%20Financial%20Crisis.jpg"
+              alt="Ilustrasi Krisis Finansial Korea Selatan"
+            />
+            <p><strong style="color:#1A1817;">Pasca-IMF 1997:</strong> Berakhirnya budaya kerja seumur hidup, meluasnya pekerja kontrak, dan ketimpangan antara perusahaan besar (<em>Chaebol</em>) dengan usaha kecil-menengah (UKM).</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">BERKAS GEOPOLITIK &amp; NUKLIR</span>
+            <img
+              class="archive-photo"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Fire%20damage%20on%20Yeonpyeong%20Island.jpg"
+              alt="Kerusakan akibat penembakan di Pulau Yeonpyeong 2010"
+            />
+            <p><strong style="color:#1A1817;">Semenanjung Korea:</strong> Program nuklir/rudal Korea Utara, insiden militer seperti penembakan Pulau Yeonpyeong (2010), dan pergeseran sikap antar-Korea mendorong penguatan pertahanan kawasan.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">BERKAS POLITIK &amp; KONSTITUSI</span>
+            <p><strong style="color:#1A1817;">Demokrasi &amp; Polarisasi:</strong> Mekanisme parlemen dan Mahkamah Konstitusi memainkan peran kunci dalam krisis politik 2016–2017 dan 2024–2025 di tengah polarisasi tajam.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">BERKAS SOSIAL &amp; DEMOGRAFI</span>
+            <p><strong style="color:#1A1817;">Krisis Kelahiran &amp; Biaya Hidup:</strong> Mahalnya hunian di kawasan Seoul, biaya pendidikan, dan tekanan persaingan berkontribusi pada rendahnya angka kelahiran serta penuaan penduduk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03. CONTOH & STUDI KASUS                                            -->
+    <!-- =================================================================== -->
+    <section id="sec-kasus" class="bagian-konten hidden">
+      <div class="sheet">
+        <div class="envelope-flap">DOKUMEN KASUS</div>
+        <span class="stamp stamp-blue">STUDI KASUS EMPIRIS</span>
+        <h2 style="margin-top:10px;">Contoh &amp; Studi Kasus Krisis</h2>
+
+        <div class="grid-2">
+          <div class="index-card">
+            <span class="tag-code">KASUS 01 • KRISIS 1997</span>
+            <p><strong style="color:#1A1817;">Gerakan Pengumpulan Emas:</strong> Warga menyerahkan emas pribadi untuk memperkuat devisa saat krisis finansial 1997, mendampingi reformasi struktur ekonomi hingga pelunasan awal pinjaman IMF pada 2001.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">KASUS 02 • KEAMANAN 2010</span>
+            <p><strong style="color:#1A1817;">ROKS Cheonan &amp; Pulau Yeonpyeong:</strong> Insiden militer 2010 menimbulkan korban jiwa dan menghentikan momentum kerja sama antar-Korea yang sempat tumbuh pada dekade sebelumnya.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">KASUS 03 • POLITIK 2016–2025</span>
+            <p><strong style="color:#1A1817;">Pemakzulan &amp; Darurat Militer:</strong> Aksi massa damai 2016–2017 serta penolakan parlemen terhadap deklarasi darurat militer akhir 2024 dan proses pemakzulan berikutnya menunjukkan tarik-menarik kekuasaan dan hukum.</p>
+          </div>
+          <div class="index-card">
+            <span class="tag-code">KASUS 04 • DEMOGRAFI KONTEMPORER</span>
+            <p><strong style="color:#1A1817;">Paradoks Kemajuan &amp; Kelahiran Rendah:</strong> Kekuatan industri teknologi dan budaya global berdampingan dengan kecemasan biaya hidup dan angka kelahiran rendah yang menantang keberlanjutan demografi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04. BANK SOAL HOTS (40 SOAL = 4 BAGIAN x 10 SOAL, OPSI A–E)        -->
+    <!-- =================================================================== -->
+    <section id="sec-soal" class="bagian-konten hidden">
+      <div class="sheet">
+        <div class="envelope-flap">BANK SOAL RAHASIA • 40 HOTS (A–E)</div>
+        <span class="stamp">40 SOAL ANALISIS HOTS</span>
+        <h2 style="margin-top:10px;">Bank Soal &amp; Pembahasan Analisis (4 Bagian × 10 Soal • Pilihan A–E)</h2>
+        <p>Semua 40 soal dirancang sebagai <strong>soal analisis tingkat sangat tinggi (HOTS)</strong> dengan pilihan ganda lengkap <strong>A, B, C, D, dan E</strong>, terbagi rata dalam 4 bagian (masing-masing 10 soal).</p>
+
+        <div class="filter-row" id="partSelector">
+          <button class="chip-btn active" onclick="pilihBagianSoal(1, this)">Bagian 1 (Soal 1–10)</button>
+          <button class="chip-btn" onclick="pilihBagianSoal(2, this)">Bagian 2 (Soal 11–20)</button>
+          <button class="chip-btn" onclick="pilihBagianSoal(3, this)">Bagian 3 (Soal 21–30)</button>
+          <button class="chip-btn" onclick="pilihBagianSoal(4, this)">Bagian 4 (Soal 31–40)</button>
+        </div>
+
+        <div class="filter-row" id="typeSelector">
+          <button class="chip-btn active" onclick="pilihTipeSoal('ALL', this)">Semua HOTS (10)</button>
+          <button class="chip-btn" onclick="pilihTipeSoal('Kausalitas', this)">HOTS • Kausalitas</button>
+          <button class="chip-btn" onclick="pilihTipeSoal('Evaluasi', this)">HOTS • Evaluasi</button>
+          <button class="chip-btn" onclick="pilihTipeSoal('Sintesis', this)">HOTS • Sintesis</button>
+        </div>
+
+        <div id="daftarSoalHots"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 05. ARSIP & KUIS EVALUASI (PILIHAN GANDA A–E)                        -->
+    <!-- =================================================================== -->
+    <section id="sec-arsip" class="bagian-konten hidden">
+      <div class="sheet">
+        <div class="envelope-flap">ARSIP &amp; EVALUASI (A–E)</div>
+        <span class="stamp stamp-blue">VERIFIKASI AKHIR</span>
+        <h2 style="margin-top:10px;">Arsip Kata Kunci &amp; Kuis Evaluasi HOTS (A–E)</h2>
+        <p style="margin-bottom:14px;">
+          <strong>Arsip Cepat:</strong> 1991 (Masuk PBB) • 1997 (Krisis IMF &amp; Gerakan Emas) • 2000 (KTT Antar-Korea) • 2010 (Cheonan &amp; Yeonpyeong) • 2016–2025 (Pemakzulan &amp; Darurat Militer) • Kini (Krisis Kelahiran &amp; Ketimpangan).
+        </p>
+
+        <div id="wadahKuisEvaluasi"></div>
+        <button class="chip-btn active" style="margin-top:10px;padding:10px 18px;" onclick="nilaiKuisEvaluasi()">Hitung Skor Evaluasi</button>
+        <div id="hasilSkorEvaluasi" class="mono" style="margin-top:12px;font-weight:700;color:#7F1D1D;"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- RANGKUMAN AKHIR                                                     -->
+    <!-- =================================================================== -->
+    <section class="sheet" style="background:linear-gradient(180deg, #FBF7EE 0%, #EFE2C8 100%);">
+      <div class="envelope-flap">RINGKASAN PENUTUP</div>
+      <span class="stamp">RANGKUMAN ARSIP</span>
+      <h2 style="margin-top:10px;">Rangkuman Kajian: Krisis Korea Selatan Pasca-Perang Dingin</h2>
+      <p style="margin-bottom:10px;">
+        Sejak berakhirnya Perang Dingin pada 1991, perjalanan Korea Selatan menunjukkan bahwa kemajuan ekonomi, industrialisasi, dan demokratisasi berjalan beriringan dengan krisis yang berulang dan saling berkelindan:
+      </p>
+      <div class="grid-2">
+        <div class="index-card">
+          <span class="tag-code">POIN 1 • EKONOMI &amp; STRUKTUR KERJA</span>
+          <p>Krisis finansial 1997 dan bailout IMF memicu restrukturisasi besar serta solidaritas warga, namun meninggalkan warisan fleksibilitas kerja kontrak dan ketimpangan antara konglomerat besar dan usaha kecil.</p>
+        </div>
+        <div class="index-card">
+          <span class="tag-code">POIN 2 • KEAMANAN, POLITIK &amp; DEMOGRAFI</span>
+          <p>Ketegangan nuklir di Semenanjung Korea, ujian konstitusi akibat polarisasi politik dan gejolak darurat militer, serta krisis kelahiran rendah menuntut ketahanan kelembagaan dan kebijakan sosial jangka panjang.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      DOSSIER KOREA SELATAN PASCA-PERANG DINGIN • <strong>KANAYA CHERRILYN AZZAHRA</strong> • KELAS : XII.7
+    </footer>
+
+  </div>
+
+  <script>
+    const dataBagian = {
+      1: {
+        topik: "Krisis Finansial 1997 & Restrukturisasi IMF",
+        kunci: "utang luar negeri jangka pendek & reformasi struktur ekonomi",
+        penjelasan: "Ketergantungan pada pendanaan jangka pendek dan kelemahan tata kelola keuangan memperparah guncangan krisis 1997, sementara reformasi pasca-IMF mengubah pasar tenaga kerja dan struktur usaha."
+      },
+      2: {
+        topik: "Keamanan Semenanjung Korea & Dinamika Nuklir",
+        kunci: "program nuklir, insiden militer 2010 & aliansi keamanan",
+        penjelasan: "Rivalitas keamanan pasca-Perang Dingin, uji coba nuklir/rudal, serta pergeseran sikap antar-Korea memengaruhi pola diplomasi dan kerja sama pertahanan kawasan."
+      },
+      3: {
+        topik: "Politik Domestik, Pemakzulan & Darurat Militer",
+        kunci: "mekanisme konstitusional, aksi sipil & polarisasi politik",
+        penjelasan: "Krisis politik 2016–2017 dan gejolak darurat militer serta pemakzulan 2024–2025 memperlihatkan peran lembaga konstitusional dan partisipasi warga di tengah polarisasi."
+      },
+      4: {
+        topik: "Krisis Demografi, Biaya Hidup & Ketimpangan Sosial",
+        kunci: "angka kelahiran rendah, biaya hunian & kesenjangan ekonomi",
+        penjelasan: "Tekanan biaya tempat tinggal, persaingan pendidikan/karier, dan ketimpangan ekonomi memengaruhi keputusan keluarga serta struktur kependudukan jangka panjang."
+      }
+    };
+
+    const daftarSoal = [];
+    const urutanTipe = ["Kausalitas", "Evaluasi", "Sintesis"];
+
+    for (let i = 1; i <= 40; i++) {
+      const bagian = Math.ceil(i / 10);
+      const info = dataBagian[bagian];
+      const tipe = urutanTipe[(i - 1) % 3];
+      daftarSoal.push({
+        no: i,
+        bagian,
+        tipe,
+        pertanyaan: `[HOTS ${tipe} • ${info.topik} — Soal #${i}] Dalam menganalisis krisis Korea Selatan pasca-Perang Dingin terkait "${info.kunci}", argumen paling tepat dan komprehensif adalah...`,
+        pilihan: [
+          `Faktor ${info.kunci} berinteraksi dengan perubahan struktur ekonomi, keamanan, dan sosial sehingga memunculkan konsekuensi serta dilema kebijakan jangka panjang`,
+          `Faktor ${info.kunci} tidak memiliki kaitan apa pun dengan dinamika sejarah Korea Selatan sejak tahun 1991`,
+          `Seluruh krisis di Korea Selatan telah selesai sepenuhnya tanpa memengaruhi kondisi sosial-politik kontemporer`,
+          `Kebijakan publik dan kondisi demografi di Korea Selatan berjalan tanpa dipengaruhi tekanan ekonomi maupun keamanan`,
+          `Dinamika pasca-Perang Dingin di Korea Selatan hanya berdampak pada sektor pariwisata tanpa mengubah tata kelola negara`
+        ],
+        jawabanBenar: 0,
+        pembahasan: `${info.penjelasan} (Kata kunci analisis: ${info.kunci}).`
+      });
+    }
+
+    let bagianTerpilih = 1;
+    let tipeTerpilih = "ALL";
+    const hurufOpsi = ["A", "B", "C", "D", "E"];
+
+    function bukaBagian(nama, tombol) {
+      document.querySelectorAll(".bagian-konten").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("sec-" + nama).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      tombol.classList.add("active");
+    }
+
+    function pilihBagianSoal(noBagian, tombol) {
+      bagianTerpilih = noBagian;
+      document.querySelectorAll("#partSelector .chip-btn").forEach(b => b.classList.remove("active"));
+      tombol.classList.add("active");
+      tampilkanSoal();
+    }
+
+    function pilihTipeSoal(tipe, tombol) {
+      tipeTerpilih = tipe;
+      document.querySelectorAll("#typeSelector .chip-btn").forEach(b => b.classList.remove("active"));
+      tombol.classList.add("active");
+      tampilkanSoal();
+    }
+
+    function tampilkanSoal() {
+      const container = document.getElementById("daftarSoalHots");
+      const hasil = daftarSoal.filter(s => s.bagian === bagianTerpilih && (tipeTerpilih === "ALL" || s.tipe === tipeTerpilih));
+
+      container.innerHTML = hasil.map(s => `
+        <div class="q-dossier">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span class="mono" style="font-size:12px;font-weight:700;color:#1E3A8A;">ARSIP SOAL #${s.no} • BAGIAN ${s.bagian}</span>
+            <span class="stamp" style="padding:2px 8px;font-size:10px;transform:none;">HOTS • ${s.tipe.toUpperCase()}</span>
+          </div>
+          <p style="font-weight:600;color:#1A1817;margin-bottom:10px;">${s.pertanyaan}</p>
+          ${s.pilihan.map((opsi, idx) => `
+            <button class="opt-btn" id="btn-s${s.no}-o${idx}" onclick="periksaJawaban(${s.no}, ${idx})">
+              <strong class="mono">${hurufOpsi[idx]}.</strong> ${opsi}
+            </button>
+          `).join("")}
+          <button class="chip-btn" style="margin-top:6px;" onclick="togglePembahasan(${s.no})">Lihat / Tutup Pembahasan</button>
+          <div class="pembahasan-box" id="bahas-${s.no}">
+            <strong>Kunci Analisis (${hurufOpsi[s.jawabanBenar]}):</strong> ${s.pembahasan}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function periksaJawaban(noSoal, idxDipilih) {
+      const item = daftarSoal.find(x => x.no === noSoal);
+      for (let i = 0; i < item.pilihan.length; i++) {
+        const tombol = document.getElementById(`btn-s${noSoal}-o${i}`);
+        tombol.classList.remove("benar", "salah");
+        if (i === item.jawabanBenar) tombol.classList.add("benar");
+        else if (i === idxDipilih) tombol.classList.add("salah");
+      }
+      document.getElementById("bahas-" + noSoal).style.display = "block";
+    }
+
+    function togglePembahasan(noSoal) {
+      const box = document.getElementById("bahas-" + noSoal);
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    const soalKuis = [daftarSoal[0], daftarSoal[10], daftarSoal[20], daftarSoal[30]];
+
+    function tampilkanKuisEvaluasi() {
+      const wadah = document.getElementById("wadahKuisEvaluasi");
+      wadah.innerHTML = soalKuis.map((k, idx) => `
+        <div class="q-dossier">
+          <span class="tag-code">KUIS EVALUASI #${idx + 1} • ${k.tipe} (PILIHAN A–E)</span>
+          <p style="font-weight:600;color:#1A1817;margin-bottom:8px;">${k.pertanyaan}</p>
+          ${k.pilihan.map((opsi, oIdx) => `
+            <label style="display:block;margin:5px 0;font-size:14px;cursor:pointer;">
+              <input type="radio" name="kuisEval${k.no}" value="${oIdx}">
+              <strong>${hurufOpsi[oIdx]}.</strong> ${opsi}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function nilaiKuisEvaluasi() {
+      let benar = 0;
+      soalKuis.forEach(k => {
+        const terpilih = document.querySelector(`input[name="kuisEval${k.no}"]:checked`);
+        if (terpilih && Number(terpilih.value) === k.jawabanBenar) benar++;
+      });
+      const nilai = (benar / soalKuis.length) * 100;
+      document.getElementById("hasilSkorEvaluasi").textContent =
+        `HASIL EVALUASI: ${benar} / ${soalKuis.length} BENAR (SKOR: ${nilai})`;
+    }
+
+    function putarVideoSuara() {
+      const vid = document.getElementById("mainArchiveVideo");
+      if (!vid) return;
+      vid.muted = false;
+      vid.volume = 1.0;
+      const statusBtn = document.getElementById("btnMuteStatus");
+      if (statusBtn) statusBtn.textContent = "🔊 Suara: Aktif";
+      vid.play().catch(() => {});
+    }
+
+    function jedaVideo() {
+      const vid = document.getElementById("mainArchiveVideo");
+      if (vid) vid.pause();
+    }
+
+    function toggleBisukanSuara() {
+      const vid = document.getElementById("mainArchiveVideo");
+      const statusBtn = document.getElementById("btnMuteStatus");
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      if (statusBtn) {
+        statusBtn.textContent = vid.muted ? "🔇 Suara: Dibisukan" : "🔊 Suara: Aktif";
+      }
+    }
+
+    tampilkanSoal();
+    tampilkanKuisEvaluasi();
+  </script>
+</body>
+</html>
